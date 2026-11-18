@@ -15,14 +15,17 @@ services:
       - VPN_TYPE=wireguard
       - WIREGUARD_PRIVATE_KEY=${WIREGUARD_PRIVATE_KEY}
       - SERVER_COUNTRIES=${SERVER_COUNTRIES}
-      # Pinned to endpoints whose exit ASN is on the MAM session allow-list
-      # (9009 / 60068 / 63023 / 199218); otherwise a reconnect lands on a
-      # disallowed ASN and MAM fails with "Invalid session - ASN mismatch",
-      # needing a manual IP re-add. Must be hostname-level: Proton's cities
-      # straddle multiple ASNs. All 32 kept deliberately, to preserve failover.
-      # Proton renumbers nodes -- if MAM starts rejecting, re-derive with:
-      #   scripts/mam-allowed-vpn-hosts.sh
-      - SERVER_HOSTNAMES=node-us-126.protonvpn.net,node-us-127.protonvpn.net,node-us-130.protonvpn.net,node-us-144.protonvpn.net,node-us-171.protonvpn.net,node-us-176.protonvpn.net,node-us-181.protonvpn.net,node-us-183.protonvpn.net,node-us-189.protonvpn.net,node-us-190.protonvpn.net,node-us-195.protonvpn.net,node-us-197.protonvpn.net,node-us-208.protonvpn.net,node-us-212.protonvpn.net,node-us-215b.protonvpn.net,node-us-221.protonvpn.net,node-us-237.protonvpn.net,node-us-238.protonvpn.net,node-us-256.protonvpn.net,node-us-259.protonvpn.net,node-us-260.protonvpn.net,node-us-261.protonvpn.net,node-us-300.protonvpn.net,node-us-311.protonvpn.net,node-us-312.protonvpn.net,node-us-313.protonvpn.net,node-us-371.protonvpn.net,node-us-372.protonvpn.net,node-us-58.protonvpn.net,node-us-69.protonvpn.net,node-us-74.protonvpn.net,node-us-93.protonvpn.net
+      # Pinned to Proton's M247 (AS9009, 146.70.0.0/16) endpoints -- the only
+      # pool proven to EXIT with the same ASN it dials. Do NOT trust
+      # scripts/mam-allowed-vpn-hosts.sh's endpoint-ASN filter for the
+      # Datacamp-family nodes: a node-us-93/300 (212.102/79.127 endpoint,
+      # judged AS9009/60068-allowed) can egress as 169.150.231.x / 79.127.136.x
+      # = AS212238, and MAM answers "Invalid session - ASN mismatch" (Nov 18
+      # 2026 outage: 56 rejected updates). Keep only hosts resolving into
+      # 146.70.*; the 14 below give failover without leaving M247.
+      # Proton renumbers nodes -- after a big drift, re-check resolutions:
+      #   nslookup node-us-NNN.protonvpn.net (inside gluetun) and keep 146.70.*
+      - SERVER_HOSTNAMES=node-us-144.protonvpn.net,node-us-171.protonvpn.net,node-us-176.protonvpn.net,node-us-181.protonvpn.net,node-us-189.protonvpn.net,node-us-190.protonvpn.net,node-us-195.protonvpn.net,node-us-197.protonvpn.net,node-us-212.protonvpn.net,node-us-215b.protonvpn.net,node-us-238.protonvpn.net,node-us-311.protonvpn.net,node-us-312.protonvpn.net,node-us-313.protonvpn.net
       #
       # How "P2P only" is expressed -- gluetun has no SERVER_FEATURES variable,
       # and Proton's port-forward servers are the same set as its P2P ones.
