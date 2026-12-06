@@ -16,9 +16,11 @@ report news before you actually spend the bid.
 
 ## Weeks
 
+- [Week 13, 2026](/waiver-wire/week-13-2026.md) — Watson's ACL kills last week's best QB add, Barkley's third stinger puts Shipley on the clock, and Josh Cameron inherits Jacksonville
+- [Week 12, 2026](/waiver-wire/week-12-2026.md) — Tuten and Barkley put the whole Thanksgiving slate on the wire, Nacua's season is over, and Richardson finally gets the keys
+- [Week 11, 2026](/waiver-wire/week-11-2026.md) — Maye's ankle turns Foxborough into a wasteland, six teams go dark in the bye-pocalypse, and the wire itself gets a D
+- [Week 10, 2026](/waiver-wire/week-10-2026.md) — Kiner inherits Munich, Jacobs' finger and Nacua's knee clear the wire, and Taylor stays home
+- [Week 9, 2026](/waiver-wire/week-9-2026.md) — Washington takes Vegas, Lamar's thumb ends the Ravens' QB room, and the Taylor trade clock is at seven days
 - [Week 8, 2026](/waiver-wire/week-8-2026.md) — Coleman is the true gem in 65% of benches, and Cooper is still somehow a waiver claim
 - [Week 7, 2026](/waiver-wire/week-7-2026.md) — Hurts, McLaurin and Adams are gone for the season, and three rookies are the payday
 - [Week 6, 2026](/waiver-wire/week-6-2026.md) — the Eagles are out of running backs, the Steelers out of receivers, and the wire itself gets a D
-- [Week 5, 2026](/waiver-wire/week-5-2026.md) — the Eagles' backfield graveyard crowns Shipley, and Burrow's next men up are free
-- [Week 4, 2026](/waiver-wire/week-4-2026.md) — Gordon-mania after the Achane ACL, and the Sadiq boom
-- [Week 3, 2026](/waiver-wire/week-3-2026.md) — the Broncos backfield coup and the Boston boom
