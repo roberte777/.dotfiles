@@ -37,6 +37,12 @@
   # Homebrew (optional, for casks/App Store apps nix can't provide)
   homebrew = {
     enable = true;
+    # Puts /opt/homebrew/bin on PATH, which the CLI formulae below need.
+    enableZshIntegration = true;
+    brews = [
+      # Upstream's flake only builds for Linux.
+      "cyriltovena/tap/leech"
+    ];
     casks = [
       "firefox"
       "raycast"
